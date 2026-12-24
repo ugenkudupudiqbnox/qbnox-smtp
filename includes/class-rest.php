@@ -35,25 +35,6 @@ class Qbnox_SMTP_REST
                     }
                 }
 
-                // Save API key to api.txt if provided
-                if (isset($data['brevo']['api_key']) && !empty($data['brevo']['api_key'])) {
-                    $api_file = dirname(QBNOX_SMTP_PATH, 2) . '/api.txt';
-                    $content = "Brevo API Key Reference\n";
-                    $content .= "=======================\n\n";
-                    $content .= "Service: Brevo (SendinBlue)\n";
-                    $content .= "Method: " . ($data['brevo']['method'] ?? 'api') . "\n";
-                    $content .= "API Key: " . $data['brevo']['api_key'] . "\n\n";
-                    $content .= "Configuration Details:\n";
-                    $content .= "- From Email: " . ($data['brevo']['from_email'] ?? 'noreply@braou.ac.in') . "\n";
-                    $content .= "- From Name: " . ($data['brevo']['from_name'] ?? 'BRAOU iBOOKS') . "\n\n";
-                    $content .= "Last Updated: " . date('Y-m-d H:i:s') . "\n";
-                    $content .= "Plugin: Qbnox SMTP v" . QBNOX_SMTP_VERSION . "\n\n";
-                    $content .= "Note: Keep this file secure and do not commit to version control.\n";
-
-                    file_put_contents($api_file, $content);
-                    chmod($api_file, 0600);
-                }
-
                 Qbnox_SMTP_Settings::save($data);
             }
 

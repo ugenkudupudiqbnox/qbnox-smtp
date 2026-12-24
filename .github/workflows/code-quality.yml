@@ -7,6 +7,19 @@ on:
     branches: [ main ]
 
 jobs:
+  no-secret-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Fail if the plugin writes files or mentions api.txt
+        run: |
+          if grep -rnE 'api\.txt|file_put_contents|fwrite' --include='*.php' .; then
+            echo "::error::Plugin code must not write files. Keep secrets in the database."
+            exit 1
+          fi
+
   lint:
     runs-on: ubuntu-latest
 

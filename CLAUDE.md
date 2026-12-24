@@ -3,7 +3,7 @@
 ## Project Overview
 
 **Plugin Name:** Qbnox Systems – SMTP Plugin  
-**Version:** 4.5.2  
+**Version:** 4.5.3  
 **Type:** WordPress Multisite Plugin  
 **Tech Stack:** PHP 8.0+, React (WordPress wp-element), REST API  
 **Purpose:** Enterprise SMTP plugin with Brevo API integration, multisite support, webhooks, and email analytics
@@ -42,7 +42,7 @@
    - Endpoint: `/wp-json/qbnox-smtp/v1/settings`
    - Endpoint: `/wp-json/qbnox-smtp/v1/test-mail`
    - Endpoint: `/wp-json/qbnox-smtp/v1/analytics`
-   - Auto-saves Brevo API key to `api.txt`
+   - Saves settings, including the Brevo API key, to the database only
 
 5. **Admin UI** (`assets/admin-app.js`)
    - React-based interface using `wp.element`
@@ -79,8 +79,7 @@ qbnox-smtp/
 ├── qbnox-smtp.php              # Main plugin file
 ├── README.md                   # Documentation
 ├── DEVELOPERS.md               # Development guide
-├── composer.json               # PHP dependencies
-└── api.txt                     # Brevo API key reference (auto-generated)
+└── composer.json               # PHP dependencies
 ```
 
 ## Development Guidelines
@@ -142,7 +141,7 @@ qbnox-smtp/
 - **Authentication:** API key in header: `api-key: xkeysib-...`
 - **Success Status:** HTTP 201
 - **Message ID:** Returned in response for tracking
-- **API Key Storage:** Auto-saved to `api.txt` for reference (600 permissions)
+- **API Key Storage:** Database only (`qbnox_smtp_network` network option)
 
 ### Settings Persistence
 
@@ -204,8 +203,8 @@ if (cfg.smtp?.provider === 'brevo' && cfg.brevo?.method === 'api') {
    - Check for bounces/blocks
 
 3. **Verify API Key:**
-   - Check `api.txt` exists: `ls -la /opt/www/pressbooksoss-bedrock/api.txt`
-   - Permissions should be 600: `-rw------- 1 www-data www-data`
+   - Open the plugin's network settings page and confirm a key is saved
+   - Send a test email from the same page
 
 4. **Check Error Logs:**
    ```bash
@@ -283,9 +282,9 @@ sudo -u www-data wp cache flush
 
 ### API Key Storage
 
-- **Database:** Encrypted in `wp_sitemeta` (WordPress handles encryption)
-- **File:** `api.txt` with 600 permissions (read/write owner only)
-- **Never commit:** Add to `.gitignore`
+- **Database:** Stored in `wp_sitemeta` as plain text (WordPress does not encrypt options), so protect database access and backups
+- **Never write secrets to files:** Anything under the web root can be downloaded. The web server owns the files it serves, so 600 permissions do not help
+- **Never commit** API keys
 
 ### Permissions Required
 

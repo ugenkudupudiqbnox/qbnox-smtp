@@ -1,3 +1,28 @@
+# Qbnox SMTP Plugin v4.5.3 - Security Release
+
+**Update now if you have ever saved a Brevo API key with v4.5.2.**
+
+## What was wrong
+
+v4.5.2 wrote the Brevo API key to a file named `api.txt` two folders above the plugin (usually `wp-content/api.txt`, or `web/app/api.txt` on Bedrock). On most sites anyone could download that file.
+
+## What changed
+
+- The plugin no longer writes the API key to any file. It is stored in the database only.
+- Composer can now install tagged releases (removed an outdated version number from `composer.json`).
+
+## What you need to do
+
+Updating does not remove an existing file or make an exposed key safe.
+
+1. Update to v4.5.3.
+2. Delete `api.txt` from the folder above.
+3. Create a new API key in Brevo and save it in the plugin settings.
+4. Send a test email, then revoke the old key in Brevo.
+5. Check Brevo's sending logs for activity you do not recognise.
+
+---
+
 # Qbnox SMTP Plugin v2.1.0 - Release Note
 
 We're excited to announce the latest update to **Qbnox Systems SMTP Plugin** - an enterprise-grade email solution for WordPress!
